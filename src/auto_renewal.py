@@ -21,3 +21,13 @@ def extract_daily_counts(
         )
 
     return dict(sorted(daily_counts.items()))
+
+def cumulative_mean(values: list[int]) -> list[float]:
+    result: list[float] = []
+    total = 0
+
+    for index, value in enumerate(values, start=1):
+        total += value
+        result.append(total / index)
+
+    return result

@@ -3,7 +3,7 @@ from collections import Counter
 
 from src.parser import read_logs, classify_event, EventType
 from src.success_failure import count_success_and_failure
-from src.auto_renewal import extract_daily_counts
+from src.auto_renewal import extract_daily_counts, cumulative_mean
 
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "data" / "auto_purchase.log"
@@ -37,6 +37,16 @@ def main():
 
     for day, count in list(daily_counts.items())[:10]:
         print(f"{day}: {count}")
+
+    values = list(daily_counts.values())
+    mean_values = cumulative_mean(values)
+
+    print("\nНакопительное среднее:")
+
+    for day, mean in list(
+        zip(daily_counts.keys(), mean_values)
+    )[:10]:
+        print(f"{day}: {mean:.2f}")
 
 if __name__ == "__main__":
     main()
