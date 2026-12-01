@@ -40,9 +40,14 @@ def sub_renewal_by_day(
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open("w", encoding="utf-8") as file:
-        file.write(
-            "Количество обновлений подписки по дням недели:\n"
-        )
+        lines = [
+            "Количество обновлений подписки по дням недели:"
+        ]
 
         for day, count in counts.items():
-            file.write(f"{day}: {count}\n")
+            lines.append(f"{day}: {count}")
+
+        output_path.write_text(
+            "\n".join(lines),
+            encoding="utf-8"
+        )
