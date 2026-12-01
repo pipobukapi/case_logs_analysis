@@ -3,7 +3,11 @@ from collections import Counter
 
 from src.parser import read_logs, classify_event, EventType
 from src.success_failure import count_success_and_failure
-from src.auto_renewal import extract_daily_counts, cumulative_mean
+from src.auto_renewal import (
+    extract_daily_counts,
+    cumulative_mean,
+    cumulative_median
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "data" / "auto_purchase.log"
@@ -47,6 +51,15 @@ def main():
         zip(daily_counts.keys(), mean_values)
     )[:10]:
         print(f"{day}: {mean:.2f}")
+
+    median_values = cumulative_median(values)
+
+    print("\nНакопительная медиана:")
+
+    for day, median in list(
+        zip(daily_counts.keys(), median_values)
+    )[:10]:
+        print(f"{day}: {median:.2f}")
 
 if __name__ == "__main__":
     main()
