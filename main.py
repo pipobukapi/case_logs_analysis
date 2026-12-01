@@ -2,6 +2,7 @@ from pathlib import Path
 from collections import Counter
 
 from src.parser import read_logs, classify_event, EventType
+from src.success_failure import count_success_and_failure
 
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "data" / "auto_purchase.log"
@@ -20,6 +21,13 @@ def main():
 
     for event in EventType:
         print(f"{event.name}: {events[event]}")
+
+    successes, failures = count_success_and_failure(LOG_FILE)
+
+    print("\nСтатистика продлений:")
+    print(f"Успешные: {successes}")
+    print(f"Неуспешные: {failures}")
+    print(f"Всего попыток: {successes + failures}")
 
 if __name__ == "__main__":
     main()
