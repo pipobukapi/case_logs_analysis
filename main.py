@@ -6,12 +6,21 @@ from src.success_failure import count_success_and_failure
 from src.auto_renewal import (
     extract_daily_counts,
     cumulative_mean,
-    cumulative_median
+    cumulative_median,
+    auto_renewal_sub
 )
-from src.weekdays import count_renewals_by_weekday
+from src.weekdays import (
+    count_renewals_by_weekday,
+    sub_renewal_by_day
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "data" / "auto_purchase.log"
+
+RESULTS_DIR = BASE_DIR / "results"
+
+AUTO_RENEWAL_FILE = RESULTS_DIR / "auto_renewal_sub.txt"
+WEEKDAYS_FILE = RESULTS_DIR / "weekdays.txt"
 
 def main():
     if not LOG_FILE.is_file():
@@ -74,6 +83,13 @@ def main():
     assert sum(weekday_counts.values()) == successes, (
         "Количество успешных продлений не совпадает"
     )
+
+    auto_renewal_sub(LOG_FILE, AUTO_RENEWAL_FILE)
+    sub_renewal_by_day(LOG_FILE, WEEKDAYS_FILE)
+
+    print("\nРезультаты сохранены:")
+    print(AUTO_RENEWAL_FILE)
+    print(WEEKDAYS_FILE)
 
 if __name__ == "__main__":
     main()

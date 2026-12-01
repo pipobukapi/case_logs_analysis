@@ -63,3 +63,27 @@ def cumulative_median(values: list[int]) -> list[float]:
         result.append(median)
 
     return result
+
+def auto_renewal_sub(
+    log_file_path: str | Path,
+    output_path: str | Path = "auto_renewal_sub.txt"
+) -> None:
+    daily_counts = extract_daily_counts(log_file_path)
+    values = list(daily_counts.values())
+
+    mean_values = cumulative_mean(values)
+    median_values = cumulative_median(values)
+
+    mean_values = [round(value, 2) for value in mean_values]
+
+    median_values = [
+        int(value) if value.is_integer() else value
+        for value in median_values
+    ]
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as file:
+        file.write(f"Среднее: {mean_values}\n")
+        file.write(f"Медиана: {median_values}\n")

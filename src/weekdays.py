@@ -29,3 +29,20 @@ def count_renewals_by_weekday(
             counts[weekday] -= 1
 
     return dict(zip(WEEKDAYS, counts))
+
+def sub_renewal_by_day(
+    file_path: str | Path,
+    output_path: str | Path = "weekdays.txt"
+) -> None:
+    counts = count_renewals_by_weekday(file_path)
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as file:
+        file.write(
+            "Количество обновлений подписки по дням недели:\n"
+        )
+
+        for day, count in counts.items():
+            file.write(f"{day}: {count}\n")
