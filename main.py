@@ -8,6 +8,7 @@ from src.auto_renewal import (
     cumulative_mean,
     cumulative_median
 )
+from src.weekdays import count_renewals_by_weekday
 
 BASE_DIR = Path(__file__).resolve().parent
 LOG_FILE = BASE_DIR / "data" / "auto_purchase.log"
@@ -60,6 +61,19 @@ def main():
         zip(daily_counts.keys(), median_values)
     )[:10]:
         print(f"{day}: {median:.2f}")
+
+    weekday_counts = count_renewals_by_weekday(LOG_FILE)
+
+    print("\nУспешные продления по дням недели:")
+
+    for day, count in weekday_counts.items():
+        print(f"{day}: {count}")
+
+    print(f"Всего: {sum(weekday_counts.values())}")
+
+    assert sum(weekday_counts.values()) == successes, (
+        "Количество успешных продлений не совпадает"
+    )
 
 if __name__ == "__main__":
     main()
