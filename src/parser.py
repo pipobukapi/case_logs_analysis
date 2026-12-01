@@ -2,6 +2,16 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Iterator
+from enum import Enum
+
+class EventType(Enum):
+    CHECK_SUBSCRIPTIONS = "check_subscriptions"
+    RENEWAL_COUNT = "renewal_count"
+    RENEWAL_ATTEMPT = "renewal_attempt"
+    PAYMENT_ERROR = "payment_error"
+    SUBSCRIPTION_EXPIRED = "subscription_expired"
+    PROGRAM_EXIT = "program_exit"
+    UNKNOWN = "unknown"
 
 @dataclass
 class LogEntry:
@@ -30,3 +40,26 @@ def read_logs(file_path: str | Path) -> Iterator[LogEntry]:
         for line in file:
             if line.strip():
                 yield parse_line(line)
+
+def classify_event(entry: LogEntry) -> EventType:
+    message = entry.message.lower()
+
+    if "истекающие премиум-пакеты" in message:
+        return EventType.CHECK_SUBSCRIPTIONS
+
+    if "количество людей с автопродлением подписки" in message:
+        return EventType.RENEWAL_COUNT
+
+    if "обновляем подписку пользователю" in message:
+        return EventType.RENEWAL_ATTEMPT
+
+    if entry.level == "ERROR" and "ошибка при списании" in message:
+        return EventType.PAYMENT_ERROR
+
+    if "истекает срок подписки" in message:
+        return EventType.SUBSCRIPTION_EXPIRED
+
+    if "выход из программы" in message:
+        return EventType.PROGRAM_EXIT
+
+    return EventType.UNKNOWN
