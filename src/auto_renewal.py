@@ -1,16 +1,23 @@
 from datetime import date
 from pathlib import Path
 
-from .parser import read_logs, classify_event, EventType
+from collections.abc import Iterable
+
+from .parser import (
+    get_entries,
+    classify_event,
+    EventType,
+    LogEntry
+)
 
 import heapq
 
 def extract_daily_counts(
-    file_path: str | Path
+    file_path: str | Path | Iterable[LogEntry]
 ) -> dict[date, int]:
     daily_counts: dict[date, int] = {}
 
-    for entry in read_logs(file_path):
+    for entry in get_entries(file_path):
         if classify_event(entry) != EventType.RENEWAL_COUNT:
             continue
 

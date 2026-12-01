@@ -1,5 +1,12 @@
 __pycache__/
 *.py[cod]
+
 .venv/
-.pytest_cache/
+venv/
+
+.idea/
+.vscode/
+
 .ipynb_checkpoints/
+
+results/

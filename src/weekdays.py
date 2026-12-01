@@ -1,6 +1,13 @@
 from pathlib import Path
 
-from .parser import read_logs, classify_event, EventType
+from collections.abc import Iterable
+
+from .parser import (
+    get_entries,
+    classify_event,
+    EventType,
+    LogEntry
+)
 
 WEEKDAYS = (
     "Понедельник",
@@ -14,11 +21,11 @@ WEEKDAYS = (
 
 
 def count_renewals_by_weekday(
-    file_path: str | Path
+    file_path: str | Path | Iterable[LogEntry]
 ) -> dict[str, int]:
     counts = [0] * 7
 
-    for entry in read_logs(file_path):
+    for entry in get_entries(file_path):
         event = classify_event(entry)
         weekday = entry.timestamp.weekday()
 

@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Iterator
 from enum import Enum
+from collections.abc import Iterable
 
 class EventType(Enum):
     CHECK_SUBSCRIPTIONS = "check_subscriptions"
@@ -13,7 +14,7 @@ class EventType(Enum):
     PROGRAM_EXIT = "program_exit"
     UNKNOWN = "unknown"
 
-@dataclass
+@dataclass(slots=True)
 class LogEntry:
     level: str
     timestamp: datetime
@@ -63,3 +64,13 @@ def classify_event(entry: LogEntry) -> EventType:
         return EventType.PROGRAM_EXIT
 
     return EventType.UNKNOWN
+
+def get_entries(
+    source: str | Path | Iterable[LogEntry]
+) -> Iterable[LogEntry]:
+    """Возвращает записи из файла или готовой коллекции."""
+
+    if isinstance(source, (str, Path)):
+        return read_logs(source)
+
+    return source

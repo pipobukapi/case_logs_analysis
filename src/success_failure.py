@@ -1,14 +1,20 @@
 from pathlib import Path
 
-from .parser import read_logs, classify_event, EventType
+from collections.abc import Iterable
 
+from .parser import (
+    get_entries,
+    classify_event,
+    EventType,
+    LogEntry
+)
 def count_success_and_failure(
-    file_path: str | Path
+    file_path: str | Path | Iterable[LogEntry]
 ) -> tuple[int, int]:
     attempts = 0
     failures = 0
 
-    for entry in read_logs(file_path):
+    for entry in get_entries(file_path):
         event = classify_event(entry)
 
         if event == EventType.RENEWAL_ATTEMPT:
